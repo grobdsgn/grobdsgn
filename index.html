@@ -7366,6 +7366,274 @@ section {
     font-size: 34px;
   }
 }
+/* === PERFORMANCE: OFF-SCREEN RENDER ISOLATION === */
+#homeFeaturedSection,
+#clientsHomeSection,
+#faqSection,
+.covers-top3-section,
+.covers-grid,
+.clientes-grid {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+/* === DIRECT SHARE BUTTONS & SHARE MODAL === */
+.cover-share-btn {
+  position: absolute;
+  bottom: 44px;
+  right: 10px;
+  z-index: 10;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.cover-item:hover .cover-share-btn,
+.covers-top3-card:hover .cover-share-btn {
+  opacity: 1;
+}
+@media (hover: none) {
+  .cover-share-btn {
+    opacity: 1 !important;
+  }
+}
+.cover-share-btn:hover {
+  background: rgba(201, 169, 97, 0.25);
+  border-color: var(--accent, #c9a961);
+  color: var(--accent, #c9a961);
+  transform: scale(1.08);
+}
+.cover-share-btn svg,
+.detail-share-btn svg,
+.proj-row-share-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+.covers-top3-card .cover-share-btn {
+  top: 12px;
+  right: 12px;
+  bottom: auto;
+  z-index: 12;
+}
+@media (max-width: 540px) {
+  .cover-share-btn {
+    bottom: 38px;
+    right: 7px;
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.detail-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(201, 169, 97, 0.38);
+  color: var(--accent, #c9a961);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+.detail-share-btn:hover {
+  background: rgba(201, 169, 97, 0.18);
+  border-color: var(--accent, #c9a961);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.proj-row-share-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 100px;
+  background: rgba(10, 10, 14, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.parallax-row:hover .proj-row-share-btn {
+  opacity: 1;
+}
+.proj-row-share-btn:hover {
+  background: rgba(201, 169, 97, 0.22);
+  border-color: var(--accent, #c9a961);
+  color: var(--accent, #c9a961);
+  transform: scale(1.04);
+}
+@media (max-width: 600px) {
+  .proj-row-share-btn {
+    top: 14px;
+    right: 14px;
+    padding: 6px 11px;
+    font-size: 0.62rem;
+  }
+}
+
+.share-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  background: rgba(5, 5, 8, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.share-modal-overlay.active {
+  display: flex;
+}
+.share-modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: #121216;
+  border: 1px solid rgba(201, 169, 97, 0.28);
+  border-radius: 18px;
+  padding: 24px;
+  color: #f5f3ef;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+  position: relative;
+}
+.share-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.share-modal-eyebrow {
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent, #c9a961);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.share-modal-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  color: #fff;
+}
+.share-modal-sub {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.62);
+  margin-top: 3px;
+}
+.share-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.share-modal-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.share-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.share-option-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.share-option-btn:hover {
+  background: rgba(201, 169, 97, 0.14);
+  border-color: rgba(201, 169, 97, 0.45);
+  transform: translateY(-1px);
+}
+.share-option-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.share-copy-row {
+  display: flex;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 6px 6px 6px 12px;
+  align-items: center;
+}
+.share-copy-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.78rem;
+  outline: none;
+}
+.share-copy-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--accent, #c9a961);
+  color: #111;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.share-copy-btn:hover {
+  filter: brightness(1.08);
+}
 </style>
 </head>
 <body>
@@ -7565,6 +7833,12 @@ section {
         <span class="label" id="catLabelNum" style="display:none">— Categoría</span>
         <h2 id="catNombre"></h2>
         <p id="catDescripcion"></p>
+        <div style="margin-top:18px;">
+          <button type="button" id="catShareBtn" class="detail-share-btn" style="display:none;">
+            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span>Compartir categoría</span>
+          </button>
+        </div>
       </div>
       <div id="catProjRows"></div>
     </div>
@@ -7580,6 +7854,12 @@ section {
         <img class="proyecto-logo" id="projLogo" style="display:none" alt="">
         <h1 class="proyecto-title" id="projNombre"></h1>
         <p id="projReview" style="color:var(--muted); margin-top:20px; max-width:800px; margin-inline:auto; font-size:1.05rem; line-height:1.6; font-weight:300;"></p>
+        <div style="margin-top:18px;">
+          <button type="button" id="projShareBtn" class="detail-share-btn" style="display:none;">
+            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span>Compartir proyecto</span>
+          </button>
+        </div>
       </div>
       <div id="projImagesGrid"></div>
     </div>
@@ -7628,6 +7908,12 @@ section {
             <h1 class="cover-hero-title" id="coverHeroTitle">Sin título</h1>
             <div class="cover-hero-artist" id="coverHeroArtist"></div>
             <div class="cover-hero-plays" id="coverHeroPlays" style="display:none;"></div>
+            <div style="margin: 10px 0 14px;">
+              <button type="button" id="coverShareBtn" class="detail-share-btn" style="display:none;">
+                <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                <span>Compartir cover</span>
+              </button>
+            </div>
             <div class="cover-hero-music" id="coverHeroMusic"></div>
             <!-- Reseña ubicada directamente debajo del reproductor de Spotify / Música -->
             <div class="cover-resena-under-music" id="coverResenaBlock" style="display:none;">
@@ -8014,6 +8300,45 @@ section {
       </div>
     </div>
   </footer>
+</div>
+
+<div class="share-modal-overlay" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+  <div class="share-modal-card">
+    <div class="share-modal-head">
+      <div>
+        <div class="share-modal-eyebrow" id="shareModalEyebrow">Compartir enlace directo</div>
+        <h3 class="share-modal-title" id="shareModalTitle">Proyecto</h3>
+        <div class="share-modal-sub" id="shareModalSub"></div>
+      </div>
+      <button type="button" class="share-modal-close" id="shareModalClose" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="share-grid">
+      <a class="share-option-btn" id="shareOptWhatsapp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#25D366"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.344-5.141-4.547-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1s.516.234.594.359c.078.125.078.734-.172 1.438z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <a class="share-option-btn" id="shareOptTelegram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#229ED9"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.11.17.26.19.37.02.08.04.29.02.45z"/></svg>
+        <span>Telegram</span>
+      </a>
+      <a class="share-option-btn" id="shareOptX" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span>X / Twitter</span>
+      </a>
+      <a class="share-option-btn" id="shareOptFacebook" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#1877F2"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        <span>Facebook</span>
+      </a>
+      <button type="button" class="share-option-btn" id="shareOptNative" style="grid-column: 1 / -1; display:none; justify-content:center;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span>Más apps (Instagram, AirDrop, etc.)</span>
+      </button>
+    </div>
+    <div class="share-copy-row">
+      <input type="text" class="share-copy-input" id="shareCopyInput" readonly>
+      <button type="button" class="share-copy-btn" id="shareCopyBtn">Copiar link</button>
+    </div>
+  </div>
 </div>
 
 <div class="lightbox" id="lightbox">
@@ -10751,6 +11076,26 @@ window.removeCoverExtra = function(idx) {
 };
 
 const colorCache = new Map();
+try {
+  const savedColors = JSON.parse(localStorage.getItem('grob_color_cache_v1') || '{}');
+  Object.entries(savedColors).forEach(([k, v]) => colorCache.set(k, v));
+} catch (e) {}
+let _colorSaveTimer = null;
+function persistColorCache() {
+  if (_colorSaveTimer) return;
+  _colorSaveTimer = setTimeout(() => {
+    _colorSaveTimer = null;
+    try {
+      const obj = {};
+      let count = 0;
+      for (const [k, v] of colorCache.entries()) {
+        if (count++ >= 250) break;
+        obj[k] = v;
+      }
+      localStorage.setItem('grob_color_cache_v1', JSON.stringify(obj));
+    } catch (e) {}
+  }, 800);
+}
 function rgbToHsl(r, g, b) { r /= 255; g /= 255; b /= 255; const max = Math.max(r, g, b), min = Math.min(r, g, b); let h = 0, s = 0, l = (max + min) / 2; if (max !== min) { const d = max - min; s = l > 0.5 ? d / (2 - max - min) : d / (max + min); switch (max) { case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break; case g: h = ((b - r) / d + 2) / 6; break; case b: h = ((r - g) / d + 4) / 6; break; } } return { h: h * 360, s, l }; }
 function hslToHex(h, s, l) { s = Math.max(0, Math.min(1, s)); l = Math.max(0, Math.min(1, l)); const c = (1 - Math.abs(2 * l - 1)) * s; const x = c * (1 - Math.abs((h / 60) % 2 - 1)); const m = l - c / 2; let r, g, b; if (h < 60) [r, g, b] = [c, x, 0]; else if (h < 120) [r, g, b] = [x, c, 0]; else if (h < 180) [r, g, b] = [0, c, x]; else if (h < 240) [r, g, b] = [0, x, c]; else if (h < 300) [r, g, b] = [x, 0, c]; else [r, g, b] = [c, 0, x]; const t = v => Math.round((v + m) * 255); return '#' + [t(r), t(g), t(b)].map(v => v.toString(16).padStart(2, '0')).join(''); }
 function hexToRgba(hex, alpha) { if (!hex || !hex.startsWith('#')) return `rgba(201,169,97,${alpha})`; const h = hex.replace('#', ''); const r = parseInt(h.substring(0, 2), 16), g = parseInt(h.substring(2, 4), 16), b = parseInt(h.substring(4, 6), 16); if ([r, g, b].some(isNaN)) return `rgba(201,169,97,${alpha})`; return `rgba(${r},${g},${b},${alpha})`; }
@@ -10769,7 +11114,7 @@ function extractDominantColor(url) {
       if (!n) return res(null);
       const hsl = rgbToHsl(r / n, g / n, b / n);
       const hex = hslToHex(hsl.h, Math.max(.6, Math.min(.9, hsl.s + .2)), Math.max(.5, Math.min(.7, hsl.l)));
-      colorCache.set(url, hex); res(hex);
+      colorCache.set(url, hex); persistColorCache(); res(hex);
     } catch (e) { res(null); } };
     im.onerror = () => res(null); im.src = url;
   });
@@ -11002,12 +11347,16 @@ const ADMIN_NAV = { view: 'categories', catId: null, projId: null };
 let _coversOrder = null, _currentFilter = 'todos', _currentSearch = '', _prevRoute = null;
 
 let ticking = false;
+let _parallaxBgsCache = [];
+function refreshParallaxCache() {
+  _parallaxBgsCache = Array.from(document.querySelectorAll('.parallax-bg'));
+}
 function updateParallax() {
-  const rows = document.querySelectorAll('.parallax-bg');
+  if (!_parallaxBgsCache.length) _parallaxBgsCache = Array.from(document.querySelectorAll('.parallax-bg'));
   const winHeight = window.innerHeight;
   const winCenter = winHeight / 2;
   
-  rows.forEach(bg => {
+  _parallaxBgsCache.forEach(bg => {
     const row = bg.parentElement;
     if (!row) return;
     const rect = row.getBoundingClientRect();
@@ -11026,7 +11375,12 @@ function updateParallax() {
   });
   ticking = false;
 }
-window.addEventListener('scroll', () => { const nav = document.getElementById('nav'); if (nav) nav.classList.toggle('scrolled', window.scrollY > 50); if (!ticking) { requestAnimationFrame(updateParallax); ticking = true; } });
+const _cachedNavEl = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  const nav = _cachedNavEl || document.getElementById('nav');
+  if (nav) nav.classList.toggle('scrolled', window.scrollY > 50);
+  if (!ticking) { requestAnimationFrame(updateParallax); ticking = true; }
+}, { passive: true });
 
 function showToast(msg, type) { const existing = document.querySelector('.public-toast'); if (existing) existing.remove(); const t = document.createElement('div'); t.className = 'public-toast' + (type ? ' ' + type : ''); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.classList.add('show'), 10); setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 2500); }
 function openLightbox(url) {
@@ -13053,7 +13407,8 @@ window.startFlow = function() {
 };
 
 function handleRoute() {
-  const h = (location.hash || '#home').toLowerCase();
+  const rawHash = location.hash || '#home';
+  const h = rawHash.toLowerCase();
   if (h === '#admin' || h.startsWith('#admin')) { 
       $('#publicApp').style.display = 'none'; 
       $('#adminApp').classList.add('active'); 
@@ -13102,10 +13457,10 @@ function handleRoute() {
       showView('perfil');
       syncTabs('');
   }
-  else if (h.startsWith('#entrega-')) { renderDeliveryDetail(h.replace('#entrega-', '')); }
-  else if (h.startsWith('#cover-')) { renderCoverDetail(h.replace('#cover-', '')); }
-  else if (h.startsWith('#categoria-')) { renderCategoryDetail(h.replace('#categoria-', '')); }
-  else if (h.startsWith('#proyecto-')) { renderProjectDetail(h.replace('#proyecto-', '')); }
+  else if (h.startsWith('#entrega-')) { renderDeliveryDetail(rawHash.slice(9)); }
+  else if (h.startsWith('#cover-')) { renderCoverDetail(rawHash.slice(7)); }
+  else if (h.startsWith('#categoria-')) { renderCategoryDetail(rawHash.slice(11)); }
+  else if (h.startsWith('#proyecto-')) { renderProjectDetail(rawHash.slice(10)); }
   else { 
     // High-End 404 Route Fallback
     showView('404');
@@ -13779,7 +14134,7 @@ function renderMarquee() { const words = ['COVERS', 'LOGOS', 'MARCAS', 'VIDEOLYR
 function renderFeaturedCovers() {
   const feat = (DATA.covers || []).filter(c => c.featured); const sec = $('#homeFeaturedSection'), tr = $('#featuredCoversTrack');
   if (feat.length === 0) { if (sec) sec.style.display = 'none'; return; } if (sec) sec.style.display = 'block';
-  if (tr) { tr.innerHTML = ''; const star = '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9L22 9.7l-5.5 4.8 1.7 7.1L12 17.8 5.8 21.6l1.7-7.1L2 9.7l7.1-.8z"/></svg>'; const build = (c) => { const el = document.createElement('div'); el.className = 'billboard-card'; el.innerHTML = `<img src="${resolveImageUrl(c.url)}" alt="Portada de ${escHtml(c.name)} por ${escHtml(c.artist)}" onerror="handleImgError(this)" draggable="false"><span class="billboard-badge">${star}</span>`; el.onclick = () => location.hash = `#cover-${c.id}`; return el; }; feat.forEach(c => tr.appendChild(build(c))); feat.forEach(c => tr.appendChild(build(c))); }
+  if (tr) { tr.innerHTML = ''; const star = '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9L22 9.7l-5.5 4.8 1.7 7.1L12 17.8 5.8 21.6l1.7-7.1L2 9.7l7.1-.8z"/></svg>'; const build = (c) => { const el = document.createElement('div'); el.className = 'billboard-card'; el.innerHTML = `<img src="${resolveImageUrl(c.url)}" alt="Portada de ${escHtml(c.name)} por ${escHtml(c.artist)}" loading="lazy" decoding="async" onerror="handleImgError(this)" draggable="false"><span class="billboard-badge">${star}</span>`; el.onclick = () => location.hash = `#cover-${c.id}`; return el; }; feat.forEach(c => tr.appendChild(build(c))); feat.forEach(c => tr.appendChild(build(c))); }
 }
 
 function renderPortfolioCategories() {
@@ -13799,10 +14154,11 @@ function renderPortfolioCategories() {
     row.appendChild(content);
     c.appendChild(row);
   });
+  refreshParallaxCache();
   updateParallax();
 }
 
-function renderPublicClients() { const g = $('#publicClientesGrid'); if (!g) return; g.innerHTML = ''; (DATA.clientes || []).forEach(url => { const c = document.createElement('div'); c.className = 'cliente-logo'; const im = document.createElement('img'); im.src = resolveImageUrl(url); im.alt = 'Cliente de Grobdesigns'; im.onerror = () => handleImgError(im); im.draggable = false; c.appendChild(im); g.appendChild(c); }); }
+function renderPublicClients() { const g = $('#publicClientesGrid'); if (!g) return; g.innerHTML = ''; (DATA.clientes || []).forEach(url => { const c = document.createElement('div'); c.className = 'cliente-logo'; const im = document.createElement('img'); im.src = resolveImageUrl(url); im.alt = 'Cliente de Grobdesigns'; im.loading = 'lazy'; im.decoding = 'async'; im.onerror = () => handleImgError(im); im.draggable = false; c.appendChild(im); g.appendChild(c); }); }
 
 function renderPublicFaq() {
   const list = document.getElementById('publicFaqList');
@@ -13933,8 +14289,11 @@ function renderTop3Covers() {
         <span class="exclusive-badge-text">${m.label}</span>
       </div>
       <div class="top3-card-img-wrap">
-        <img src="${resolveImageUrl(c.url)}" alt="Portada de ${escHtml(c.name || 'obra')} por ${escHtml(c.artist || 'Grobdesigns')}" onerror="handleImgError(this)" draggable="false">
+        <img src="${resolveImageUrl(c.url)}" alt="Portada de ${escHtml(c.name || 'obra')} por ${escHtml(c.artist || 'Grobdesigns')}" loading="lazy" decoding="async" onerror="handleImgError(this)" draggable="false">
         <div class="top3-card-shine"></div>
+        <button type="button" class="cover-share-btn" title="Compartir enlace" onclick="event.stopPropagation(); window.openShareModal({ title: '${escHtml(c.name || 'Cover').replace(/'/g, "\\'")}', subtitle: '${escHtml(c.artist || 'Grobdesigns').replace(/'/g, "\\'")}', hash: '#cover-${c.id}', eyebrow: 'Compartir Cover' });">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
         ${hasVid ? `
           <button type="button" class="top3-video-badge" title="Reproducir Video" onclick="event.stopPropagation(); window.openVideoPlayer('${c.youtubeUrl || c.videoUrl}', '${escHtml(c.name)}');">
             ▶
@@ -13962,6 +14321,73 @@ function renderTop3Covers() {
   });
 }
 
+const SHARE_ICON_SVG = '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
+
+window.openShareModal = function(opts) {
+  const { title, subtitle, hash, eyebrow } = opts || {};
+  const modal = document.getElementById('shareModal');
+  if (!modal) return;
+  const cleanHash = hash ? (hash.startsWith('#') ? hash : '#' + hash) : (location.hash || '#home');
+  const fullUrl = window.location.origin + window.location.pathname + cleanHash;
+  const shareText = (title ? title + (subtitle ? ' — ' + subtitle : '') + ' | Grobdesigns' : 'Grobdesigns') + ' ' + fullUrl;
+
+  const ebEl = document.getElementById('shareModalEyebrow');
+  const titleEl = document.getElementById('shareModalTitle');
+  const subEl = document.getElementById('shareModalSub');
+  const inputEl = document.getElementById('shareCopyInput');
+  const waEl = document.getElementById('shareOptWhatsapp');
+  const tgEl = document.getElementById('shareOptTelegram');
+  const xEl = document.getElementById('shareOptX');
+  const fbEl = document.getElementById('shareOptFacebook');
+  const natEl = document.getElementById('shareOptNative');
+
+  if (ebEl) ebEl.textContent = eyebrow || 'Compartir enlace directo';
+  if (titleEl) titleEl.textContent = title || 'Grobdesigns';
+  if (subEl) subEl.textContent = subtitle || '';
+  if (inputEl) inputEl.value = fullUrl;
+
+  if (waEl) waEl.href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+  if (tgEl) tgEl.href = 'https://t.me/share/url?url=' + encodeURIComponent(fullUrl) + '&text=' + encodeURIComponent((title || '') + (subtitle ? ' — ' + subtitle : ''));
+  if (xEl) xEl.href = 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(fullUrl) + '&text=' + encodeURIComponent((title || '') + (subtitle ? ' — ' + subtitle : '') + ' | Grobdesigns');
+  if (fbEl) fbEl.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(fullUrl);
+
+  if (natEl) {
+    if (navigator.share) {
+      natEl.style.display = 'flex';
+      natEl.onclick = async () => {
+        try {
+          await navigator.share({ title: (title || 'Grobdesigns') + ' | Grobdesigns', text: subtitle || title || '', url: fullUrl });
+        } catch (e) {}
+      };
+    } else {
+      natEl.style.display = 'none';
+    }
+  }
+
+  modal.classList.add('active');
+};
+
+(function initShareModalEvents() {
+  const modal = document.getElementById('shareModal');
+  const closeBtn = document.getElementById('shareModalClose');
+  const copyBtn = document.getElementById('shareCopyBtn');
+  const copyInput = document.getElementById('shareCopyInput');
+  if (closeBtn && modal) closeBtn.onclick = () => modal.classList.remove('active');
+  if (modal) modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('active'); };
+  if (copyBtn && copyInput) {
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(copyInput.value);
+      } catch (e) {
+        copyInput.select();
+        document.execCommand('copy');
+      }
+      showToast(window.currentLang === 'en' ? 'Link copied to clipboard' : '¡Enlace directo copiado!', 'ok');
+    };
+  }
+})();
+
+let _coverColorObserver = null;
 function renderPublicCovers(covers) {
   renderTop3Covers();
 
@@ -13976,32 +14402,73 @@ function renderPublicCovers(covers) {
   }
 
   const grid = $('#coversGrid'); if (!grid) return; grid.innerHTML = '';
+  if (_coverColorObserver) { _coverColorObserver.disconnect(); _coverColorObserver = null; }
+  if ('IntersectionObserver' in window) {
+    _coverColorObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const u = el.dataset.colorUrl;
+        obs.unobserve(el);
+        if (u) {
+          extractDominantColor(u).then(col => {
+            if (col) {
+              el.style.setProperty('--cover-glow', hexToRgba(col, .55));
+              el.style.setProperty('--cover-glow-line', hexToRgba(col, .5));
+            }
+          });
+        }
+      });
+    }, { rootMargin: '260px 0px' });
+  }
+
   const all = DATA.covers || []; $('#countTodos').textContent = all.length; $('#countSencillo').textContent = all.filter(c => c.category === 'sencillo').length; $('#countAlbums').textContent = all.filter(c => c.category === 'albums').length; $('#countEdiciones').textContent = all.filter(c => c.category === 'ediciones').length;
   const stats = getCoverStats();
+  const frag = document.createDocumentFragment();
   covers.forEach(c => {
     const item = document.createElement('div'); item.className = 'cover-item';
-    const im = document.createElement('img'); im.src = resolveImageUrl(c.url); im.alt = `Portada de ${escHtml(c.name || 'obra')} por ${escHtml(c.artist || 'Grobdesigns')}`; im.onerror = () => handleImgError(im); im.draggable = false; item.appendChild(im);
+    const im = document.createElement('img'); im.src = resolveImageUrl(c.url); im.alt = `Portada de ${escHtml(c.name || 'obra')} por ${escHtml(c.artist || 'Grobdesigns')}`; im.loading = 'lazy'; im.decoding = 'async'; im.onerror = () => handleImgError(im); im.draggable = false; item.appendChild(im);
     item.appendChild(Object.assign(document.createElement('div'), { className: 'cover-shine' }));
-    extractDominantColor(c.url).then(col => { if (col) { item.style.setProperty('--cover-glow', hexToRgba(col, .55)); item.style.setProperty('--cover-glow-line', hexToRgba(col, .5)); } });
+    if (colorCache.has(c.url)) {
+      const col = colorCache.get(c.url);
+      item.style.setProperty('--cover-glow', hexToRgba(col, .55));
+      item.style.setProperty('--cover-glow-line', hexToRgba(col, .5));
+    } else if (_coverColorObserver) {
+      item.dataset.colorUrl = c.url;
+      _coverColorObserver.observe(item);
+    } else {
+      extractDominantColor(c.url).then(col => { if (col) { item.style.setProperty('--cover-glow', hexToRgba(col, .55)); item.style.setProperty('--cover-glow-line', hexToRgba(col, .5)); } });
+    }
     if (c.spotifyUrl || c.appleMusicUrl) { const mi = document.createElement('div'); mi.className = 'cover-music-icon'; mi.textContent = '♪'; item.appendChild(mi); }
     if ((c.youtubeUrl && getYouTubeId(c.youtubeUrl)) || c.videoUrl) {
-  const yt = document.createElement('div');
-  yt.className = 'cover-yt-icon';
-  yt.textContent = '▶';
-  yt.title = 'Reproducir Video';
-  yt.onclick = (e) => {
-    e.stopPropagation();
-    window.openVideoPlayer(c.youtubeUrl || c.videoUrl, c.name);
-  };
-  item.appendChild(yt);
-}
+      const yt = document.createElement('div');
+      yt.className = 'cover-yt-icon';
+      yt.textContent = '▶';
+      yt.title = 'Reproducir Video';
+      yt.onclick = (e) => {
+        e.stopPropagation();
+        window.openVideoPlayer(c.youtubeUrl || c.videoUrl, c.name);
+      };
+      item.appendChild(yt);
+    }
     const cs = stats[c.id] || { views: 0, likes: 0, liked: false };
     const vb = document.createElement('div'); vb.className = 'cover-view-badge'; vb.innerHTML = `<svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg><span>${cs.views}</span>`; item.appendChild(vb);
+    const sb = document.createElement('button');
+    sb.type = 'button';
+    sb.className = 'cover-share-btn';
+    sb.title = 'Compartir enlace';
+    sb.innerHTML = SHARE_ICON_SVG;
+    sb.onclick = (e) => {
+      e.stopPropagation();
+      window.openShareModal({ title: c.name || 'Cover', subtitle: c.artist || 'Grobdesigns', hash: `#cover-${c.id}`, eyebrow: 'Compartir Cover' });
+    };
+    item.appendChild(sb);
     const lb = document.createElement('button'); lb.className = 'cover-like-btn' + (cs.liked ? ' liked' : ''); lb.innerHTML = `<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>${cs.likes}</span>`; lb.onclick = (e) => { e.stopPropagation(); const isL = toggleLike(c.id); const ns = getCoverStats(); lb.classList.toggle('liked', isL); lb.querySelector('span').textContent = ns[c.id].likes; }; item.appendChild(lb);
     item.onclick = () => location.hash = `#cover-${c.id}`;
     item.addEventListener('mousemove', handle3DTilt); item.addEventListener('mouseleave', reset3DTilt);
-    grid.appendChild(item);
+    frag.appendChild(item);
   });
+  grid.appendChild(frag);
 }
 
 function handleDetail3DTilt(e) { const img = e.currentTarget; const rect = img.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top; const cX = rect.width / 2, cY = rect.height / 2; img.style.transform = `perspective(800px) rotateX(${((y - cY) / cY) * -3}deg) rotateY(${((x - cX) / cX) * 3}deg) scale(1.01)`; }
@@ -14132,7 +14599,7 @@ function renderCoverDetail(id) {
           wrap.appendChild(playOverlay);
           ii.appendChild(wrap);
         } else {
-          const im = document.createElement('img'); im.src = resolveImageUrl(url); im.onclick = () => window.openMediaGallery(allCoverMedia, idx + 1); im.alt = `Detalle del cover ${c.name}`; im.draggable = false; im.onerror = () => handleImgError(im); ii.appendChild(im); ii.addEventListener('mousemove', handleDetail3DTilt); ii.addEventListener('mouseleave', resetDetail3DTilt);
+          const im = document.createElement('img'); im.src = resolveImageUrl(url); im.loading = 'lazy'; im.decoding = 'async'; im.onclick = () => window.openMediaGallery(allCoverMedia, idx + 1); im.alt = `Detalle del cover ${c.name}`; im.draggable = false; im.onerror = () => handleImgError(im); ii.appendChild(im); ii.addEventListener('mousemove', handleDetail3DTilt); ii.addEventListener('mouseleave', resetDetail3DTilt);
         }
         gal.appendChild(ii);
       });
@@ -14148,12 +14615,25 @@ function renderCoverDetail(id) {
       ex.style.display = 'none';
     }
   }
+  document.title = `${c.name || 'Cover'} — ${c.artist || 'Grobdesigns'} | Grobdesigns`;
+  const coverShareBtn = document.getElementById('coverShareBtn');
+  if (coverShareBtn) {
+    coverShareBtn.style.display = 'inline-flex';
+    coverShareBtn.onclick = () => window.openShareModal({ title: c.name || 'Cover', subtitle: c.artist || 'Grobdesigns', hash: `#cover-${c.id}`, eyebrow: 'Compartir Cover' });
+  }
   showView('coverDetalle');
 }
 
 function renderCategoryDetail(id) {
   const cat = (DATA.categories || []).find((c, idx) => c.id === id || String(idx) === id); if (!cat) { location.hash = '#portafolio'; return; }
-  $('#catNombre').textContent = (window.getTranslatedCategoryName ? window.getTranslatedCategoryName(cat) : cat.name) || 'Sin título'; $('#catDescripcion').textContent = (window.getTranslatedCategoryDesc ? window.getTranslatedCategoryDesc(cat) : cat.description) || ''; const cont = $('#catProjRows'); cont.innerHTML = '';
+  const catTitle = (window.getTranslatedCategoryName ? window.getTranslatedCategoryName(cat) : cat.name) || 'Sin título';
+  $('#catNombre').textContent = catTitle; $('#catDescripcion').textContent = (window.getTranslatedCategoryDesc ? window.getTranslatedCategoryDesc(cat) : cat.description) || ''; const cont = $('#catProjRows'); cont.innerHTML = '';
+  document.title = `${catTitle} | Grobdesigns`;
+  const catShareBtn = document.getElementById('catShareBtn');
+  if (catShareBtn) {
+    catShareBtn.style.display = 'inline-flex';
+    catShareBtn.onclick = () => window.openShareModal({ title: catTitle, subtitle: cat.description || 'Portafolio Grobdesigns', hash: `#categoria-${cat.id}`, eyebrow: 'Compartir Categoría' });
+  }
   let projs = cat.projects || [];
   if (projs.length > 0) { const ids = projs.map(p => p.id); if (!SHUFFLED_ORDERS[cat.id]) { for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; } SHUFFLED_ORDERS[cat.id] = ids; } const map = new Map(); SHUFFLED_ORDERS[cat.id].forEach((pid, i) => map.set(pid, i)); projs = [...projs].sort((a, b) => (map.has(a.id) ? map.get(a.id) : 9999) - (map.has(b.id) ? map.get(b.id) : 9999)); }
   if (projs.length === 0) { cont.innerHTML = '<p style="text-align:center;padding:80px 20px;color:var(--muted);">Aún no hay proyectos.</p>'; showView('categoria'); return; }
@@ -14161,16 +14641,33 @@ function renderCategoryDetail(id) {
     const row = document.createElement('div'); row.className = 'parallax-row'; row.onclick = () => location.hash = `#proyecto-${p.id}`;
     let bgU = p.parallaxImage || ''; if (!bgU && p.images && p.images.length) bgU = p.images[0]; const bg = document.createElement('div'); bg.className = 'parallax-bg' + (bgU ? '' : ' empty'); if (bgU) { bg.style.backgroundImage = `url("${resolveImageUrl(bgU)}")`; if (p.parallaxPosition) bg.style.backgroundPosition = p.parallaxPosition; } row.appendChild(bg);
     const ov = document.createElement('div'); ov.className = 'parallax-overlay'; row.appendChild(ov);
+    const sb = document.createElement('button');
+    sb.type = 'button';
+    sb.className = 'proj-row-share-btn';
+    sb.title = 'Compartir enlace del proyecto';
+    sb.innerHTML = `${SHARE_ICON_SVG}<span>Compartir</span>`;
+    sb.onclick = (e) => {
+      e.stopPropagation();
+      window.openShareModal({ title: p.name || 'Proyecto', subtitle: catTitle, hash: `#proyecto-${p.id}`, eyebrow: `Compartir Proyecto · ${catTitle}` });
+    };
+    row.appendChild(sb);
     const c = document.createElement('div'); c.className = 'parallax-content';
-    if (p.logo) c.innerHTML = `<img class="cat-logo-img" src="${resolveImageUrl(p.logo)}" alt="Logo del proyecto ${escHtml(p.name)}" draggable="false" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><h2 style="display:none">${escHtml(p.name)}</h2><span class="meta">Ver proyecto</span>`;
+    if (p.logo) c.innerHTML = `<img class="cat-logo-img" src="${resolveImageUrl(p.logo)}" alt="Logo del proyecto ${escHtml(p.name)}" loading="lazy" decoding="async" draggable="false" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><h2 style="display:none">${escHtml(p.name)}</h2><span class="meta">Ver proyecto</span>`;
     else c.innerHTML = `<h2>${escHtml(p.name || 'Sin título')}</h2><span class="meta">Ver proyecto</span>`;
     row.appendChild(c); cont.appendChild(row);
   });
+  refreshParallaxCache();
   updateParallax(); showView('categoria');
 }
 
 function renderProjectDetail(id) {
   const f = findProject(id); if (!f) { location.hash = '#portafolio'; return; } const { cat, proj } = f;
+  document.title = `${proj.name || 'Proyecto'} — ${cat.name} | Grobdesigns`;
+  const projShareBtn = document.getElementById('projShareBtn');
+  if (projShareBtn) {
+    projShareBtn.style.display = 'inline-flex';
+    projShareBtn.onclick = () => window.openShareModal({ title: proj.name || 'Proyecto', subtitle: cat.name, hash: `#proyecto-${proj.id}`, eyebrow: `Compartir Proyecto · ${cat.name}` });
+  }
   $('#projCatLabel').textContent = `— ${cat.name}`; const logo = $('#projLogo'); if (proj.logo) { logo.src = resolveImageUrl(proj.logo); logo.alt = `Logo del proyecto ${proj.name}`; logo.style.display = 'block'; } else logo.style.display = 'none';
   const title = $('#projNombre'); title.textContent = proj.name || 'Sin título'; title.style.display = proj.logo ? 'none' : 'block';
   const rev = $('#projReview'); if (proj.review) { rev.textContent = proj.review; rev.style.display = 'block'; } else rev.style.display = 'none';
@@ -14214,7 +14711,7 @@ function renderProjectDetail(id) {
         wrap.appendChild(playOverlay);
         item.appendChild(wrap);
       } else {
-        const im = document.createElement('img'); im.src = resolveImageUrl(url); im.onclick = () => window.openMediaGallery(allProjMedia, i); im.alt = `Imagen del proyecto ${proj.name}`; im.loading = 'lazy'; im.draggable = false; im.onerror = () => handleImgError(im); item.appendChild(im);
+        const im = document.createElement('img'); im.src = resolveImageUrl(url); im.onclick = () => window.openMediaGallery(allProjMedia, i); im.alt = `Imagen del proyecto ${proj.name}`; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false; im.onerror = () => handleImgError(im); item.appendChild(im);
       }
 
       // PROJECT IMAGES CAN ALSO RECEIVE LIKES (Req 3)
@@ -15973,16 +16470,16 @@ window.initGlobe3D = function() {
     if (tooltip) tooltip.style.display = 'none';
   };
 
-  // Soporte touch completo en móviles
-  canvas.ontouchstart = (e) => {
+  // Soporte touch completo en móviles (passive para no bloquear scroll)
+  canvas.addEventListener('touchstart', (e) => {
     if (e.touches.length === 1) {
       _globeIsDragging = true;
       _globeLastX = e.touches[0].clientX;
       _globeLastY = e.touches[0].clientY;
       _globeVelX = 0; _globeVelY = 0;
     }
-  };
-  canvas.ontouchmove = (e) => {
+  }, { passive: true });
+  canvas.addEventListener('touchmove', (e) => {
     if (_globeIsDragging && e.touches.length === 1) {
       const dx = e.touches[0].clientX - _globeLastX;
       const dy = e.touches[0].clientY - _globeLastY;
@@ -15993,13 +16490,33 @@ window.initGlobe3D = function() {
       _globeLastX = e.touches[0].clientX;
       _globeLastY = e.touches[0].clientY;
     }
-  };
-  canvas.ontouchend = () => { _globeIsDragging = false; };
+  }, { passive: true });
+  canvas.addEventListener('touchend', () => { _globeIsDragging = false; }, { passive: true });
+
+  // Pausar animación del globo cuando está fuera del viewport o la pestaña está oculta
+  let _globeVisible = true;
+  if ('IntersectionObserver' in window) {
+    const globeObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        _globeVisible = entry.isIntersecting;
+        if (_globeVisible && !document.hidden && !_globeAnimId) {
+          _globeAnimId = requestAnimationFrame(renderGlobeFrame);
+        } else if (!_globeVisible && _globeAnimId) {
+          cancelAnimationFrame(_globeAnimId);
+          _globeAnimId = null;
+        }
+      });
+    }, { threshold: 0.01 });
+    globeObs.observe(canvas);
+  }
 
   // Resumen automático al cambiar de pestaña
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && !_globeAnimId) {
+    if (!document.hidden && _globeVisible && !_globeAnimId) {
       _globeAnimId = requestAnimationFrame(renderGlobeFrame);
+    } else if (document.hidden && _globeAnimId) {
+      cancelAnimationFrame(_globeAnimId);
+      _globeAnimId = null;
     }
   });
 
