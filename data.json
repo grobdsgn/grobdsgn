@@ -881,11 +881,15 @@
         },
         {
           "id": "5kpmgw65mxplz2ww",
-          "name": "Nuevo Proyecto",
+          "name": "Urban Fest The Last Dance",
           "review": "",
           "logo": "",
           "parallaxImage": "",
-          "images": []
+          "images": [
+            "https://raw.githubusercontent.com/grobdsgn/grobdsgn/main/media/img_1797394035650_3pif.jpg",
+            "https://raw.githubusercontent.com/grobdsgn/grobdsgn/main/media/img_1797394037950_c63p.jpg",
+            "https://raw.githubusercontent.com/grobdsgn/grobdsgn/main/media/img_1797394040065_25my.jpg"
+          ]
         }
       ],
       "parallaxPosition": "center 67%"
