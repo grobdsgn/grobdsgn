@@ -4749,6 +4749,25 @@
         "youtube": 0,
         "apple": 0
       }
+    },
+    {
+      "id": "fj1vx5jrmxpln799",
+      "url": "https://open.spotify.com/intl-es/album/7DPueJrI37IAodh4m5wcbo?si=ZONptAMoT-6-eSB6b_ku9Q",
+      "category": "sencillo",
+      "name": "",
+      "artist": "",
+      "year": "",
+      "review": "",
+      "extraImages": [],
+      "spotifyUrl": "",
+      "appleMusicUrl": "",
+      "youtubeUrl": "",
+      "featured": false,
+      "plays": {
+        "spotify": 0,
+        "youtube": 0,
+        "apple": 0
+      }
     }
   ],
   "contact": {
