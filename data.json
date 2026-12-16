@@ -878,6 +878,14 @@
             "https://raw.githubusercontent.com/grobdsgn/grobdsgn/main/media/img_1794157550803_jmfo.jpg"
           ],
           "parallaxPosition": "center 30%"
+        },
+        {
+          "id": "5kpmgw65mxplz2ww",
+          "name": "Nuevo Proyecto",
+          "review": "",
+          "logo": "",
+          "parallaxImage": "",
+          "images": []
         }
       ],
       "parallaxPosition": "center 67%"
